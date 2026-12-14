@@ -1,66 +1,27 @@
-# Arch Linux Automated Installation
+# arch-auto-install — movido para `mahatmus-tech/dotfiles`
 
-This project automates the installation of Arch Linux with a customized configuration, including Hyprland, Nvidia drivers, and gaming optimizations.
+Este repositório foi **descontinuado em setembro de 2026**. Tudo o que ainda
+era usado passou a viver como módulos em
+[`mahatmus-tech/dotfiles/linux`](https://github.com/mahatmus-tech/dotfiles/tree/main/linux),
+instaláveis com `linux/install.sh`. O código aqui fica só como histórico.
 
-## Features
+| fase daqui | destino no dotfiles |
+|---|---|
+| CachyOS repos + kernel (`arch-performance-settings.sh` 1-2) | descartado: o sistema já é CachyOS |
+| scx scheduler (3) | `linux/system/scx` |
+| sysctl + ntsync + watchdog blacklist (4) | `linux/system/kernel` (só chaves que Omarchy/CachyOS não definem) |
+| NVIDIA modprobe/udev/persistenced (5) | `linux/system/nvidia` |
+| sudoers `nvidia-smi -lgc` (5) | `linux/gaming/launchers` |
+| I/O schedulers + SATA + fstrim (6) | `linux/system/storage` |
+| zram + THP (7) | `linux/system/memory` |
+| systemd `50-gaming-nice.conf` (8) | `linux/gaming/launchers` |
+| áudio realtime (9) | `linux/system/audio` (só udev; realtime fica com o rtkit do Omarchy) |
+| `game-boost` (10) | `linux/gaming/launchers` |
+| `tv-monitor`, `main-monitor`, `toggle-hdmi` (`install-omarchy.sh`) | `linux/gaming/launchers`, `linux/desktop/hyprland` (versões Lua) |
+| `toggle-hdmi-bitdepth` | descartado |
+| Hyprland gaming config (`gaming.conf`) | já em `linux/desktop/hyprland/hypr/windows.lua` |
+| Voxtype, Cliamp | `linux/apps/voxtype`, `linux/apps/cliamp` |
+| Steam settings + pacotes de gaming (`install-arch.sh`, README) | `linux/gaming/steam/steam.org` |
+| `install-arch.sh`, `install-hyprland.sh` (JaKooLit) | descartados: Omarchy substitui |
 
-- Automated Arch Linux installation with custom partitioning and configuration
-- Post-installation setup
-- Hyprland window manager configuration
-- Nvidia driver installation and optimization
-- Gaming setup with Steam, GameMode, and performance tweaks
-- User applications and configuration
-
-## Requirements
-
-- Install Arch using `archinstall` with the following options:
-  - Kernel: `linux`
-  - Bootloader: `systemd-boot`
-  - Installation type: `minimal`
-  - Audio: `pipewire`
-  - Partitioning: `one partition`
-  - Network: `network`
-- For JaKooLit:
-  - Do not select Nvidia options during installation.
-  - **Important**: Do not reboot at the end of the JaKooLit installation process. Post-installation configurations will be applied afterward. If you have already rebooted, simply execute `install-hyprland.sh` again and uncheck the JaKooLit option.
-
-## Installation Steps
-
-1. **Boot into the Arch Linux live environment.**
-2. **Run the following command to start the Arch installation process:**
-   ```bash
-   archinstall
-   ```
-3. **Reboot your system.**
-4. **Run the following command to begin the automated installation:**
-   ```bash
-   bash <(curl -L https://raw.githubusercontent.com/mahatmus-tech/arch-auto-install/main/install-arch.sh)
-   ```
-5. **Reboot your system again.**
-6. **Run the following command to install Hyprland and related configurations:**
-   ```bash
-   bash <(curl -L https://raw.githubusercontent.com/mahatmus-tech/arch-auto-install/main/install-hyprland.sh)
-   ```
-7. **Reboot your system to complete the installation.**
-
-
-## Steam Configuration
-
-1. **Go to Settings**
-- In Downloads:
-  - Enable: `Enable Shader Pre-Caching` 
-  - Enable: `Allow background processing of Vulkan shaders`
-- In Compatibility:
-  - Enable: `Enable Steam Play for all other titles`
-  - Run other titles with: `Proton-GE`
-2. **Restart your Steam.**
-3. **Set Launch settings for your games**
-4. **Go to General**
-- In Launcher Options:
-   ```bash
-   SteamDeck=1 gamemoderun mangohud %command%
-   ```
-   ```bash
-   env -u SDL_VIDEODRIVER gamemoderun gamescope --hdr-enabled -O HDMI-A-1 -f -W 3840 -H 2160 -w 3840 -h 2160 -r 120 --mangoapp -- env DXVK_HDR=1 %command%
-   ```      
-5. **Run your game**
+Índice completo e justificativas: `linux/system/system.org` no dotfiles.
